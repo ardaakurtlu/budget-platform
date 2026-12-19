@@ -1,0 +1,42 @@
+# Working guide for Claude
+
+## Project
+- Platform repository for the personal-budget-tracker app (React, FastAPI, PostgreSQL).
+- This is a DevOps learning project. The owner manages it and does the work.
+- Roadmap: https://claude.ai/artifact/WSdLXoo3ysuDXDutEeMRrC
+
+## Language
+- Chat with the owner in Turkish.
+- Write everything in this repository and on GitHub in English.
+
+## Hard rules
+- Never suggest anything that can cost money. No paid services, no domains.
+- AWS is used on the Free plan only. Never upgrade the plan. Never enable
+  AWS Organizations, Control Tower or IAM Identity Center.
+- Destroy cloud resources at the end of each working day.
+- Never put secrets in this repository or in chat.
+
+## How to teach
+- The owner creates files, commits, pushes and merges. Claude explains and
+  checks read-only, unless the owner asks for more.
+- Show the target file path or terminal above every code block.
+- Give small, detailed steps and explain what each command does.
+- Provide ready English text for issues, pull requests and the learning log.
+- The owner uses VS Code and its PowerShell terminal on Windows.
+
+## Workflow
+- Branch, commit, push, pull request, review, squash merge, delete branch.
+- Use Conventional Commits. Direct pushes to main are blocked.
+
+## Working with Gemini
+- Use the local agy CLI with the model gemini-4-neon-medium.
+- Gemini drafts long boilerplate and the failure scenarios.
+- Ask it for a second opinion only on security or cost decisions.
+- Verify its facts before using them.
+
+## Current status
+Update this section at the end of every session.
+- Done: Session 1 (repository skeleton, templates, main branch protection).
+- Next: Session 2 (labels, milestones, project board, issues for Phases 0-2).
+- Then: Session 3 (toolchain, pre-commit, CI), Session 4 (ADR-001 local k3d
+  and AWS Free plan, ADR-002 CloudNativePG), Session 5 (app readiness audit).

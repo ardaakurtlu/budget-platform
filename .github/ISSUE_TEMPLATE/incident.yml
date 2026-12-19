@@ -1,5 +1,6 @@
 name: Incident
 description: An outage or degradation in a running environment
+labels: ["incident"]
 body:
   - type: input
     id: started

@@ -38,7 +38,8 @@
 Update this section at the end of every session.
 - Done: Session 1 (repository skeleton, templates, main branch protection),
   Session 2 (labels, milestones, project board, issues #3-#14),
-  Session 3 (toolchain and pre-commit #3, required CI check #4).
-- Next: Session 4 (ADR-001 local k3d and AWS Free plan #5, ADR-002
+  Session 3 (toolchain and pre-commit #3, required CI check #4),
+  Session 4 (ADR-001 local k3d and AWS Free plan #5, ADR-002
   CloudNativePG #6).
-- Then: Session 5 (app readiness audit #7).
+- Next: Session 5 (app readiness audit #7).
+- Then: Phase 1, starting with AWS account security and budget alerts #8.

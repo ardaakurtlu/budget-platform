@@ -1,0 +1,25 @@
+name: Task
+description: Planned infrastructure or process work
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: Steps to complete
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: How will we verify that it works?
+    validations:
+      required: true

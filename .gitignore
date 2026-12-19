@@ -1,0 +1,22 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Secrets and keys
+.env
+*.pem
+*.key
+*.agekey
+kubeconfig*
+
+# Database backups
+*.sql.gz
+backup*.sql
+
+# Editor
+.vscode/*
+!.vscode/extensions.json

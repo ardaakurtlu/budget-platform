@@ -1,0 +1,22 @@
+name: Incident
+description: An outage or degradation in a running environment
+body:
+  - type: input
+    id: started
+    attributes:
+      label: Started at
+      placeholder: "2026-12-19 14:30"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Who was affected, for how long, and what could they not do?
+    validations:
+      required: true
+  - type: textarea
+    id: signals
+    attributes:
+      label: First signals
+      description: Which alert, log or metric showed the problem?

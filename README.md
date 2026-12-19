@@ -24,7 +24,8 @@ python -m pip install pre-commit==4.7.0
 pre-commit install
 ```
 
-- `mise.toml` pins the versions of k3d, kubectl, helm, terraform and tflint.
+- `mise.toml` pins the versions of k3d, kubectl, helm, terraform, tflint and gitleaks.
+mise install
 - `.pre-commit-config.yaml` defines the checks that run before every commit.
 - Add `%LOCALAPPDATA%\mise\shims` to the start of your PATH to use the pinned tools directly.
 

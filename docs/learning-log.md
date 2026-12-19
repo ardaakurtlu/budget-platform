@@ -43,3 +43,20 @@
 - The gitleaks hook scans only staged changes, so CI scans the full Git history in a separate step.
 - Actions are pinned to a commit, because a tag can be moved to different code.
 - A squash merge creates a new commit, so the old branch can be deleted without losing work.
+
+## 2026-12-19 - Session 4: First decision records
+
+### What I did
+
+- Added a template for architecture decision records
+- Wrote ADR-001: local k3d clusters and the AWS Free plan only
+- Wrote ADR-002: CloudNativePG for PostgreSQL
+- Merged both through pull requests after CI passed, which completes the Phase 0 gate
+
+### What I learned
+
+- An ADR explains why a decision was made, including the downsides of the chosen option.
+- Separate clusters on one computer protect against software mistakes, but not against a disk failure.
+- A StatefulSet gives a pod a stable name and disk, but it does not know how to back up or restore PostgreSQL. An operator does.
+- A backup is proven only after a successful restore.
+- Reading `git status` before a commit catches files in the wrong folder.

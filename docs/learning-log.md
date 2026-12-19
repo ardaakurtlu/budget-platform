@@ -10,5 +10,6 @@
 
 ### What I learned
 
-- 
-- 
+- Direct pushes to `main` are blocked, so every change is reviewed and recorded in a pull request.
+- `dev` and `prod` have separate folders and separate Terraform state, so a mistake in one does not affect the other.
+- Deleting a leaked password in a new commit is not enough, because it stays in the Git history. The password must be revoked first.

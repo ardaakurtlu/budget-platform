@@ -10,10 +10,10 @@
 - Write everything in this repository and on GitHub in English.
 
 ## Hard rules
-- Never suggest anything that can cost money. No paid services, no domains.
-- Never activate advanced AWS features. This needs the Paid plan and cannot be undone.
-- Never join another organization or set up Control Tower. Both upgrade the account.
-- Do not change the organization and IAM Identity Center instance that AWS
+- AWS is used on the Free plan only. Never upgrade the plan, activate advanced
+  AWS features, join another organization or set up Control Tower. AWS created
+  an organization and IAM Identity Center at sign-up. Do not change them.
+- Use the AWS profile `budget-readonly` for checks.
   created at sign-up. They did not move the account off the Free plan.
 - Destroy cloud resources at the end of each working day.
 - Never put secrets in this repository or in chat.
@@ -42,7 +42,7 @@ Update this section at the end of every session.
   Session 2 (labels, milestones, project board, issues #3-#14),
   Session 3 (toolchain and pre-commit #3, required CI check #4),
   Session 4 (ADR-001 local k3d and AWS Free plan #5, ADR-002
-   CloudNativePG #6), Session 5 (app readiness audit #7), Session 6 (AWS
+  CloudNativePG #6), Session 5 (app readiness audit #7), Session 6 (AWS
   account security and budget alerts #8).
 - Next: Session 7: create the dev k3d cluster from code #9.
 - Open app gaps: personal-budget-tracker issues #7-#11. Fix #7 (`.env` not

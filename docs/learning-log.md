@@ -60,3 +60,18 @@
 - A StatefulSet gives a pod a stable name and disk, but it does not know how to back up or restore PostgreSQL. An operator does.
 - A backup is proven only after a successful restore.
 - Reading `git status` before a commit catches files in the wrong folder.
+
+## 2026-12-19 - Session 5: Application readiness audit
+
+### What I did
+
+- Audited personal-budget-tracker for health endpoints, shutdown, logs, metrics and container users
+- Tested the application with Docker Compose, including a stopped database
+- Opened five issues in the application repository for the gaps
+
+### What I learned
+
+- Liveness asks if the process is alive. Readiness asks if it can serve traffic. A database failure should only affect readiness.
+- Exit code 0 after SIGTERM means a clean shutdown. Exit code 137 means the process was killed.
+- A container runs as root unless the image or the runtime sets another user.
+- Only one container can use a host port. A container in the `Created` state with no logs never started.

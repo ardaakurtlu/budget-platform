@@ -1,0 +1,44 @@
+# Terraform
+
+Terraform state is stored in a private S3 bucket. Each folder has its own state file.
+
+| Folder | State key | Purpose |
+| --- | --- | --- |
+| `bootstrap/` | `bootstrap/terraform.tfstate` | The state bucket itself |
+| `envs/dev/` | `dev/terraform.tfstate` | The dev environment |
+| `envs/prod/` | `prod/terraform.tfstate` | The prod environment |
+
+The bucket is encrypted and versioned, blocks public access and accepts only HTTPS.
+It is the exception to the daily cleanup rule: never destroy it.
+
+## Daily use
+
+Sign in, then run Terraform from the repository folder:
+
+```powershell
+aws login --profile task-api-login
+terraform -chdir=infra/envs/dev init
+terraform -chdir=infra/envs/dev plan
+```
+
+## State lock
+
+Only one run can use a state file at a time. If you see `Error acquiring the state lock`,
+read `Who` and `Created` in the message and wait for the other run to finish.
+Use `terraform force-unlock` only when you are sure that no other run is active.
+
+## Local copy of the state
+
+The AWS Free plan ends, so AWS must not hold the only copy.
+Run this after every apply:
+
+```powershell
+aws s3 sync s3://budget-platform-tfstate-9f3c71 "$HOME\terraform-state-backup" --exclude "*.tflock" --profile task-api-login
+```
+
+State can contain secrets in plain text. Keep the copy outside Git and do not share it.
+
+## How the bucket was created
+
+The bucket could not store its own state before it existed. It was created with local state first.
+Then `backend.tf` was added and `terraform init -migrate-state` moved the state into the bucket.

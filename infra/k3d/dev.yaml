@@ -1,0 +1,39 @@
+# Dev cluster. Create it with "make cluster-dev".
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: budget-dev
+
+servers: 1
+agents: 1
+image: docker.io/rancher/k3s:v1.35.5-k3s1
+
+# All ports listen on 127.0.0.1, so other devices cannot reach them.
+kubeAPI:
+  host: localhost
+  hostIP: 127.0.0.1
+  hostPort: "6550"
+
+ports:
+  - port: 127.0.0.1:8080:80
+    nodeFilters:
+      - loadbalancer
+  - port: 127.0.0.1:8443:443
+    nodeFilters:
+      - loadbalancer
+
+# Push to localhost:5600. Pods pull from budget-dev-registry:5600.
+registries:
+  create:
+    name: budget-dev-registry
+    host: 127.0.0.1
+    hostPort: "5600"
+    image: docker.io/library/registry:2.8.3
+
+options:
+  k3d:
+    wait: true
+    timeout: 180s
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: true

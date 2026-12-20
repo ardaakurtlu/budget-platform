@@ -92,3 +92,20 @@
 - A trust policy says who can use a role. A permission policy says what the role can do.
 - A budget must ignore credits. Otherwise the cost looks like zero and no alert is sent.
 - `AccessDenied` can be the expected result of a security test.
+
+## 2026-12-20 - Session 7: Dev cluster from code
+
+### What I did
+
+- Added a k3d config file for the dev cluster with a local registry
+- Added Makefile targets to create and delete the cluster
+- Pushed a test image to the registry and opened it through Traefik
+- Deleted the cluster and created it again with one command
+
+### What I learned
+
+- A config file makes a cluster repeatable. Objects that I create by hand are lost with the cluster.
+- `localhost` inside a node is the node itself, so the cluster uses the registry's container name.
+- A 404 from Traefik means that it works but has no route for that address.
+- Makefile commands must start with a tab, not spaces.
+- Binding ports to 127.0.0.1 keeps the cluster hidden from other devices.

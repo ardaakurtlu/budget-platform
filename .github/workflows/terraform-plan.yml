@@ -115,3 +115,36 @@ jobs:
           else
             gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -F body=@comment.md > /dev/null
           fi
+
+  cost:
+    name: cost
+    needs: lint
+    # GitHub does not give secrets to a pull request from a fork.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write # Lets the job write the comment.
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: head
+          persist-credentials: false
+
+      - name: Check out the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Write the cost estimate as a comment
+        uses: infracost/actions/diff@57439dfedd082925ec2ea437469312b772518f17 # v5.0.2
+        env:
+          INFRACOST_CI_DISABLE_DASHBOARD: "true"
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+          base-path: base/infra
+          head-path: head/infra

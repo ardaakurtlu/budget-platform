@@ -15,8 +15,9 @@
   AWS features, join another organization or set up Control Tower. AWS created
   an organization and IAM Identity Center at sign-up. Do not change them.
 - Use the AWS profile `budget-readonly` for checks.
-- Destroy cloud resources at the end of each working day. The only exception is
-  the Terraform state bucket, which must stay.
+- Destroy cloud resources at the end of each working day. The only exceptions
+  are the Terraform state bucket and the free IAM roles in
+  `infra/github-actions`, which CI needs. They must stay.
 - Never put secrets in this repository or in chat.
 
 ## How to teach

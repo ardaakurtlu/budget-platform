@@ -5,6 +5,7 @@ Terraform state is stored in a private S3 bucket. Each folder has its own state 
 | Folder | State key | Purpose |
 | --- | --- | --- |
 | `bootstrap/` | `bootstrap/terraform.tfstate` | The state bucket itself |
+| `github-actions/` | `github-actions/terraform.tfstate` | The IAM roles that GitHub Actions uses |
 | `envs/dev/` | `dev/terraform.tfstate` | The dev environment |
 | `envs/prod/` | `prod/terraform.tfstate` | The prod environment |
 
@@ -13,12 +14,31 @@ It is the exception to the daily cleanup rule: never destroy it.
 
 ## Daily use
 
-Sign in, then run Terraform from the repository folder:
+Sign in, choose the AWS profile for this terminal, then run Terraform from the repository folder:
 
 ```powershell
 aws login --profile task-api-login
+$env:AWS_PROFILE = "task-api-terraform"
 terraform -chdir=infra/envs/dev init
 terraform -chdir=infra/envs/dev plan
+```
+
+The dev and prod code has no profile name, because GitHub Actions uses a role instead.
+
+## GitHub Actions access
+
+GitHub Actions signs in to AWS with OIDC. No AWS key is stored in GitHub.
+
+| Role | Who can use it | Access |
+| --- | --- | --- |
+| `budget-platform-plan` | Pull requests and `main` | Read only |
+| `budget-platform-apply-dev` | Jobs in the `dev` environment | Changes dev |
+| `budget-platform-apply-prod` | Jobs in the `prod` environment | Changes prod |
+
+Apply `github-actions/` only from your computer. CI must not change its own permissions.
+The `dev` and `prod` environments in GitHub must require approval and allow only `main`.
+Do not delete an environment while its role exists.
+
 ```
 
 ## State lock

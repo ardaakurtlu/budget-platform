@@ -109,3 +109,21 @@
 - A 404 from Traefik means that it works but has no route for that address.
 - Makefile commands must start with a tab, not spaces.
 - Binding ports to 127.0.0.1 keeps the cluster hidden from other devices.
+
+## 2026-12-20 - Session 8: Terraform remote state
+
+### What I did
+
+- Created a private, versioned and encrypted S3 bucket with Terraform
+- Moved the bootstrap state from my computer into the bucket
+- Gave dev and prod separate state files
+- Proved that a second run is blocked while the state is locked
+- Saved a local copy of the state outside Git
+
+### What I learned
+
+- State is Terraform's record of what exists. Without it, Terraform does not know what it manages.
+- State can contain secrets in plain text, so it must never be in Git.
+- The bucket cannot store its own state before it exists, so the first apply uses local state.
+- Separate state limits the damage of a mistake to one environment.
+- The lock is a small file in S3. A second run cannot create it while it exists.

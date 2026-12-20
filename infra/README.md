@@ -39,8 +39,6 @@ Apply `github-actions/` only from your computer. CI must not change its own perm
 The `dev` and `prod` environments in GitHub must require approval and allow only `main`.
 Do not delete an environment while its role exists.
 
-```
-
 ## State lock
 
 Only one run can use a state file at a time. If you see `Error acquiring the state lock`,

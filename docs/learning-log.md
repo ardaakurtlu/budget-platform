@@ -127,3 +127,21 @@
 - The bucket cannot store its own state before it exists, so the first apply uses local state.
 - Separate state limits the damage of a mistake to one environment.
 - The lock is a small file in S3. A second run cannot create it while it exists.
+
+## 2026-12-20 - Session 9: Terraform in CI
+
+### What I did
+
+- Let GitHub Actions sign in to AWS with OIDC, without stored keys
+- Added a read-only role for plans and separate apply roles for dev and prod
+- Added lint, plan and cost results to pull requests
+- Applied a change from CI after my approval
+- Changed a value in AWS by hand. The drift check opened an issue and closed it after the fix
+
+### What I learned
+
+- OIDC gives a job a short-lived identity. There is no key that can leak.
+- The trust policy checks the exact repository and the branch, pull request or environment.
+- A GitHub environment must be protected before a role trusts it. Otherwise the approval can be skipped.
+- The approved plan and the applied plan can differ, so the workflow compares their checksums.
+- Drift means that AWS and the code are different. The fix is to apply the code again or change the code.

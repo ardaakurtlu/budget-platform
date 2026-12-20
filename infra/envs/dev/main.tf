@@ -5,7 +5,6 @@ terraform {
     bucket       = "budget-platform-tfstate-9f3c71"
     key          = "dev/terraform.tfstate"
     region       = "eu-north-1"
-    profile      = "task-api-terraform"
     encrypt      = true
     use_lockfile = true
   }

@@ -44,8 +44,10 @@ The main reason is cost: an always-on cluster would use the credit too early.
 Rules for AWS:
 
 - Never upgrade the account to the Paid plan.
-- Never enable AWS Organizations or Control Tower. Both upgrade the account.
-- Do not use IAM Identity Center, so that we never need an organization.
+- Never activate advanced AWS features. This needs the Paid plan and cannot be undone.
+- Never join another organization or set up Control Tower. Both upgrade the account.
+- Do not change the organization and IAM Identity Center instance that AWS
+  created at sign-up. They did not move the account off the Free plan.
 - Destroy compute and network resources at the end of each working day.
 - Never keep the only copy of anything in AWS.
 

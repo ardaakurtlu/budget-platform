@@ -44,7 +44,8 @@ Update this section at the end of every session.
   Session 3 (toolchain and pre-commit #3, required CI check #4),
   Session 4 (ADR-001 local k3d and AWS Free plan #5, ADR-002
   CloudNativePG #6), Session 5 (app readiness audit #7), Session 6 (AWS
-  account security and budget alerts #8), Session 7 (dev k3d cluster #9).
-- Next: Session 8: set up Terraform remote state #10.
+   account security and budget alerts #8), Session 7 (dev k3d cluster #9),
+  Session 8 (Terraform remote state #10).
+- Next: Session 9: automate Terraform plan, apply and drift checks #11.
 - Open app gaps: personal-budget-tracker issues #7-#11. Fix #7 (`.env` not
   ignored) first, and the rest before Phase 3.

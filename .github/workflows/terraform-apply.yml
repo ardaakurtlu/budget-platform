@@ -1,0 +1,39 @@
+name: Terraform apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - infra/envs/**
+      - .github/workflows/terraform-apply.yml
+      - .github/workflows/terraform-apply-environment.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A second run waits. Stopping an apply halfway can damage the state.
+concurrency:
+  group: terraform-apply
+  cancel-in-progress: false
+
+jobs:
+  dev:
+    name: dev
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/terraform-apply-environment.yml
+    with:
+      environment: dev
+
+  prod:
+    name: prod
+    needs: dev
+    if: ${{ !cancelled() && needs.dev.result == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/terraform-apply-environment.yml
+    with:
+      environment: prod

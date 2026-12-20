@@ -1,0 +1,109 @@
+name: Terraform apply environment
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: Folder name in infra/envs and name of the GitHub environment.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TF_DIR: infra/envs/${{ inputs.environment }}
+
+jobs:
+  plan:
+    name: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      changed: ${{ steps.plan.outputs.changed }}
+      checksum: ${{ steps.plan.outputs.checksum }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned tools
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Sign in to AWS with the read-only role
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+
+      - name: Create the plan
+        id: plan
+        run: |
+          terraform -chdir="$TF_DIR" init -input=false
+          # Exit code 0 means no changes, 1 means an error and 2 means changes.
+          code=0
+          terraform -chdir="$TF_DIR" plan -input=false -lock=false -detailed-exitcode -out=tfplan || code=$?
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            exit "$code"
+          fi
+
+          terraform -chdir="$TF_DIR" show -no-color tfplan > plan.txt
+          if [ "$code" -eq 2 ]; then changed=true; else changed=false; fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "checksum=$(sha256sum plan.txt | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
+          {
+            echo '```text'
+            cat plan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  apply:
+    name: apply
+    needs: plan
+    if: needs.plan.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # This line starts the approval and gives the job the apply role's subject.
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned tools
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Sign in to AWS with the apply role
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+
+      - name: Create the plan again
+        run: |
+          terraform -chdir="$TF_DIR" init -input=false
+          terraform -chdir="$TF_DIR" plan -input=false -out=tfplan
+          terraform -chdir="$TF_DIR" show -no-color tfplan > plan.txt
+
+      - name: Stop if the plan is not the approved plan
+        env:
+          APPROVED: ${{ needs.plan.outputs.checksum }}
+        run: |
+          if [ "$(sha256sum plan.txt | cut -d ' ' -f 1)" != "$APPROVED" ]; then
+            echo "::error::The plan changed after the approval. Run the workflow again."
+            exit 1
+          fi
+
+      - name: Apply the plan
+        run: terraform -chdir="$TF_DIR" apply -input=false tfplan

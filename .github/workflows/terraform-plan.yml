@@ -1,0 +1,117 @@
+name: Terraform plan
+
+on:
+  pull_request:
+    paths:
+      - infra/**
+      - .github/workflows/terraform-plan.yml
+      - .tflint.hcl
+      - mise.toml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-plan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned tools
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Check the format
+        run: terraform fmt -check -diff -recursive infra
+
+      - name: Validate every Terraform folder
+        run: |
+          for dir in infra/bootstrap infra/github-actions infra/envs/dev infra/envs/prod; do
+            echo "Validating $dir"
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+          done
+
+      - name: Run tflint
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          tflint --init
+          tflint --recursive --config "$PWD/.tflint.hcl"
+
+      - name: Run checkov
+        run: pipx run checkov==3.4.15 --directory infra --framework terraform --compact --quiet
+
+  plan:
+    name: plan (${{ matrix.environment }})
+    needs: lint
+    # A pull request from a fork cannot sign in to AWS.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # Lets the job ask GitHub for an OIDC token.
+      pull-requests: write # Lets the job write the comment.
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, prod]
+    env:
+      ENVIRONMENT: ${{ matrix.environment }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned tools
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+
+      - name: Create the plan
+        run: |
+          terraform -chdir="infra/envs/$ENVIRONMENT" init -input=false
+          # The role only reads, so it cannot create the lock file.
+          terraform -chdir="infra/envs/$ENVIRONMENT" plan -input=false -lock=false -out=tfplan
+          terraform -chdir="infra/envs/$ENVIRONMENT" show -no-color tfplan > plan.txt
+
+      - name: Write the plan as a comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          marker="<!-- terraform-plan-$ENVIRONMENT -->"
+          {
+            echo "$marker"
+            echo "### Terraform plan: $ENVIRONMENT"
+            echo
+            echo '```text'
+            # GitHub rejects comments longer than 65536 characters.
+            head -c 60000 plan.txt
+            echo
+            echo '```'
+          } > comment.md
+
+          comment_id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id")
+
+          if [ -n "$comment_id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" -F body=@comment.md > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -F body=@comment.md > /dev/null
+          fi

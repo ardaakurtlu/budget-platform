@@ -28,6 +28,10 @@ variable "aws_profile" {
 }
 
 resource "aws_s3_bucket" "state" {
+  #checkov:skip=CKV_AWS_18:Access logs need a second bucket and this project has one user
+  #checkov:skip=CKV_AWS_144:Replication costs money and a local copy of the state exists
+  #checkov:skip=CKV_AWS_145:SSE-S3 encrypts the state and a customer KMS key costs money
+  #checkov:skip=CKV2_AWS_62:Nothing needs to react to state changes
   bucket = "budget-platform-tfstate-9f3c71"
 
   lifecycle {
@@ -101,6 +105,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "state" {
     noncurrent_version_expiration {
       noncurrent_days           = 90
       newer_noncurrent_versions = 10
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
     }
   }
 

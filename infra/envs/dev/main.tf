@@ -29,15 +29,6 @@ provider "aws" {
   }
 }
 
-# A free resource that proves the apply and drift workflows.
-resource "aws_ssm_parameter" "pipeline_check" {
-  #checkov:skip=CKV2_AWS_34:The value is public, so it does not need encryption
-  name           = "/budget-platform/dev/pipeline-check"
-  description    = "Test value for the Terraform workflows"
-  type           = "String"
-  insecure_value = "managed-by-terraform"
-}
-
 output "environment" {
   description = "Name of this environment."
   value       = "dev"

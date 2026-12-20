@@ -75,3 +75,20 @@
 - Exit code 0 after SIGTERM means a clean shutdown. Exit code 137 means the process was killed.
 - A container runs as root unless the image or the runtime sets another user.
 - Only one container can use a host port. A container in the `Created` state with no logs never started.
+
+## 2026-12-20 - Session 6: AWS account security
+
+### What I did
+
+- Turned on MFA for the sign-in that owns the AWS account
+- Created a $5 monthly budget with email alerts at $1 and $5
+- Created a read-only role and proved that it cannot create a user
+- Corrected ADR-001, because AWS created an organization at sign-up
+
+### What I learned
+
+- My account has no root password. My AWS sign-in owns it, so that sign-in needs MFA.
+- A role gives temporary credentials. An IAM user can have permanent keys that may leak.
+- A trust policy says who can use a role. A permission policy says what the role can do.
+- A budget must ignore credits. Otherwise the cost looks like zero and no alert is sent.
+- `AccessDenied` can be the expected result of a security test.

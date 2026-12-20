@@ -29,6 +29,24 @@ pre-commit install
 - `.pre-commit-config.yaml` defines the checks that run before every commit.
 - Add `%LOCALAPPDATA%\mise\shims` to the start of your PATH to use the pinned tools directly.
 
+## Dev cluster
+
+You also need GNU Make. On Windows: `winget install --id ezwinports.make -e`
+
+```powershell
+make cluster-dev
+make cluster-dev-delete
+```
+
+| Address | Purpose |
+| --- | --- |
+| `http://localhost:8080` | HTTP traffic to the cluster |
+| `https://localhost:8443` | HTTPS traffic to the cluster |
+| `localhost:5600` | Push images to the local registry |
+| `budget-dev-registry:5600` | Image address inside the cluster |
+
+Deleting the cluster also deletes the images in its registry.
+
 ## Workflow
 
 `main` is protected. Every change goes through a branch and a pull request.

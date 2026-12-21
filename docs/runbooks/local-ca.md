@@ -45,7 +45,7 @@ The ClusterIssuer must show `READY True`.
 ## Create or renew an intermediate CA
 
 The intermediate certificates expire on 2027-12-21. Renew them before
-that date. Each step asks for the root passphrase once.
+that date. The signing step (`openssl x509 -req`) asks for the root passphrase.
 
 ```powershell
 openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out "$ca\dev-ca.key"

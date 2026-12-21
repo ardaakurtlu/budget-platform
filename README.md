@@ -29,23 +29,30 @@ pre-commit install
 - `.pre-commit-config.yaml` defines the checks that run before every commit.
 - Add `%LOCALAPPDATA%\mise\shims` to the start of your PATH to use the pinned tools directly.
 
-## Dev cluster
+## Clusters
 
 You also need GNU Make. On Windows: `winget install --id ezwinports.make -e`
 
+`dev` and `prod` are separate k3d clusters. See [ADR-003](docs/adr/0003-separate-dev-and-prod-clusters.md).
+
 ```powershell
 make cluster-dev
+make cluster-prod
 make cluster-dev-delete
+make cluster-prod-delete
 ```
 
-| Address | Purpose |
-| --- | --- |
-| `http://localhost:8080` | HTTP traffic to the cluster |
-| `https://localhost:8443` | HTTPS traffic to the cluster |
-| `localhost:5600` | Push images to the local registry |
-| `budget-dev-registry:5600` | Image address inside the cluster |
+| Purpose | dev | prod |
+| --- | --- | --- |
+| HTTP traffic | `http://localhost:8080` | `http://localhost:9080` |
+| HTTPS traffic | `https://localhost:8443` | `https://localhost:9443` |
+| Push images | `localhost:5600` | `localhost:5601` |
+| Image address inside the cluster | `budget-dev-registry:5600` | `budget-prod-registry:5601` |
+| kubectl context | `k3d-budget-dev` | `k3d-budget-prod` |
 
-Deleting the cluster also deletes the images in its registry.
+Creating `prod` does not switch your kubectl context. Use `--context k3d-budget-prod` for prod.
+Deleting a cluster also deletes the images in its registry.
+To free memory without deleting, run `k3d cluster stop budget-prod`.
 
 ## Workflow
 

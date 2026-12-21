@@ -1,0 +1,33 @@
+# OpenSSL settings for the local certificate authority (CA).
+# This file holds no secrets. The keys live outside the repository.
+# Steps: docs/runbooks/local-ca.md
+
+[req]
+distinguished_name = root_dn
+prompt = no
+x509_extensions = root_ca
+
+[root_dn]
+CN = Budget Platform Local Root CA
+O = budget-platform
+
+# Root CA: signs only the intermediate CAs (pathlen:1).
+[root_ca]
+basicConstraints = critical, CA:true, pathlen:1
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+nameConstraints = critical, @name_rules
+
+# Intermediate CA, one per cluster: signs only server certificates (pathlen:0).
+[intermediate_ca]
+basicConstraints = critical, CA:true, pathlen:0
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid:always
+nameConstraints = critical, @name_rules
+
+# Allow only budget.localhost and its subdomains. Allow no IP addresses.
+[name_rules]
+permitted;DNS.0 = budget.localhost
+excluded;IP.0 = 0.0.0.0/0.0.0.0
+excluded;IP.1 = 0:0:0:0:0:0:0:0/0:0:0:0:0:0:0:0

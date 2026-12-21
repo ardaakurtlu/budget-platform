@@ -48,7 +48,8 @@ Update this section at the end of every session.
    account security and budget alerts #8), Session 7 (dev k3d cluster #9),
     Session 8 (Terraform remote state #10), Session 9 (Terraform plan, apply
   and drift checks in CI #11), Session 10 (ADR-003 separate dev and prod
-  clusters #12).
-- Next: Session 11: trusted HTTPS for a test page #13.
+    clusters #12), Session 11 (trusted HTTPS with cert-manager and a local
+  CA #13).
+- Next: Session 12: separate admin and read-only cluster access #14.
 - Open app gaps: personal-budget-tracker issues #7-#11. Fix #7 (`.env` not
   ignored) first, and the rest before Phase 3.

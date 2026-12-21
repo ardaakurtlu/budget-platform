@@ -1,0 +1,10 @@
+# Signs certificates with this cluster's intermediate CA.
+# The secret "budget-ca" holds the CA key, so it is created by hand
+# from files outside Git. Steps: docs/runbooks/local-ca.md
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: budget-ca
+spec:
+  ca:
+    secretName: budget-ca

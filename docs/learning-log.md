@@ -161,3 +161,21 @@
 - An idle k3d cluster uses about 0.9 to 1 GB of memory.
 - Two clusters on one computer need different host ports.
 - A tool that switches the kubectl context by itself can send my next command to the wrong cluster.
+
+## 2026-12-21 - Session 11: Trusted HTTPS
+
+### What I did
+
+- Installed cert-manager v1.21.4 with Helm from a values file and a Makefile target
+- Created a root CA and one intermediate CA per cluster with openssl, outside Git
+- Limited every CA to budget.localhost with name constraints
+- Trusted the root certificate in Windows and served a test page on dev and prod
+- Let cert-manager create the certificates from the Ingress annotation
+
+### What I learned
+
+- An ingress controller routes requests by host name. Traefik ends TLS and sends plain HTTP to the pod.
+- The browser trusts a site when it can follow the chain from the site certificate to a trusted root.
+- Keeping the root key offline and giving each cluster its own intermediate limits the damage of a leak.
+- A name constraint stops a leaked CA key from signing certificates for other sites.
+- A secret with a private key is created by hand until we encrypt secrets in Git.

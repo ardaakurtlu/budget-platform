@@ -1,0 +1,7 @@
+# Helm values for cert-manager. Used by dev and prod.
+# Install it with "make cert-manager-dev" or "make cert-manager-prod".
+crds:
+  # Install the CRDs (Certificate, Issuer, ClusterIssuer) with the chart.
+  enabled: true
+  # Keep the CRDs on uninstall, so existing certificates are not deleted.
+  keep: true

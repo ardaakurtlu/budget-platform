@@ -46,8 +46,9 @@ Update this section at the end of every session.
   Session 4 (ADR-001 local k3d and AWS Free plan #5, ADR-002
   CloudNativePG #6), Session 5 (app readiness audit #7), Session 6 (AWS
    account security and budget alerts #8), Session 7 (dev k3d cluster #9),
-  Session 8 (Terraform remote state #10), Session 9 (Terraform plan, apply
-  and drift checks in CI #11).
-- Next: Session 10: ADR-003, how to separate dev and prod #12.
+  Session 8 (Terraform remote state #10),  Session 8 (Terraform remote state #10), Session 9 (Terraform plan, apply
+  and drift checks in CI #11), Session 10 (ADR-003 separate dev and prod
+  clusters #12).
+- Next: Session 11: trusted HTTPS for a test page #13.
 - Open app gaps: personal-budget-tracker issues #7-#11. Fix #7 (`.env` not
   ignored) first, and the rest before Phase 3.

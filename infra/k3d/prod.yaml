@@ -1,0 +1,39 @@
+# Prod cluster. Create it with "make cluster-prod".
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: budget-prod
+
+servers: 1
+agents: 1
+image: docker.io/rancher/k3s:v1.35.5-k3s1
+
+# All ports listen on 127.0.0.1, so other devices cannot reach them.
+kubeAPI:
+  host: localhost
+  hostIP: 127.0.0.1
+  hostPort: "6551"
+
+ports:
+  - port: 127.0.0.1:9080:80
+    nodeFilters:
+      - loadbalancer
+  - port: 127.0.0.1:9443:443
+    nodeFilters:
+      - loadbalancer
+
+# Push to localhost:5601. Pods pull from budget-prod-registry:5601.
+registries:
+  create:
+    name: budget-prod-registry
+    host: 127.0.0.1
+    hostPort: "5601"
+    image: docker.io/library/registry:2.8.3
+
+options:
+  k3d:
+    wait: true
+    timeout: 180s
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: false

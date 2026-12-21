@@ -145,3 +145,19 @@
 - A GitHub environment must be protected before a role trusts it. Otherwise the approval can be skipped.
 - The approved plan and the applied plan can differ, so the workflow compares their checksums.
 - Drift means that AWS and the code are different. The fix is to apply the code again or change the code.
+
+## 2026-12-21 - Session 10: Separate dev and prod
+
+### What I did
+
+- Added a k3d config file and Makefile targets for the prod cluster
+- Ran dev and prod at the same time and measured their memory
+- Wrote ADR-003 to keep dev and prod in separate clusters
+
+### What I learned
+
+- A namespace separates names, not the cluster. CRDs, operators and the Kubernetes version are shared.
+- Separate clusters let me test an upgrade in dev before prod, but every tool runs twice.
+- An idle k3d cluster uses about 0.9 to 1 GB of memory.
+- Two clusters on one computer need different host ports.
+- A tool that switches the kubectl context by itself can send my next command to the wrong cluster.

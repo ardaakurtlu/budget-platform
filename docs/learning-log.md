@@ -198,3 +198,21 @@
 - The built-in view role reads most objects but not secrets, because secrets can hold keys.
 - A client certificate cannot be revoked, so it should be short-lived. Deleting the binding cuts access at once.
 - A server-side dry run still checks permissions, so it is a safe way to test a delete.
+
+## 2026-12-22 - Session 13: Application ready for Kubernetes
+
+### What I did
+
+- Added /healthz and /readyz to the API and tested them with the database stopped
+- Changed the API logs to one JSON object per line and hid SQL parameters in errors
+- Ran the API and frontend containers as non-root users
+- Moved the API URL and CORS origins from the images to environment variables
+- Created the Phase 3 milestone and issues #37-#43
+
+### What I learned
+
+- Liveness asks if the process is alive. Readiness asks if it can serve traffic. A database check belongs only in readiness, or a database outage restarts healthy pods.
+- A stack trace must stay inside one JSON line, or the log system splits it into many entries.
+- A process without root cannot always use ports below 1024, so nginx listens on 8080.
+- A new base image can bring old packages. The Trivy gate stopped the pull request until I upgraded them.
+- A value built into a frontend image needs a rebuild for every environment. A config file served at runtime does not.

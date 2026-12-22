@@ -12,6 +12,9 @@ crash.log
 *.key
 *.agekey
 kubeconfig*
+*.kubeconfig
+*.csr
+.kube/
 
 # Database backups
 *.sql.gz

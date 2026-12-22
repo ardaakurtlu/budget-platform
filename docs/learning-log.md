@@ -179,3 +179,22 @@
 - Keeping the root key offline and giving each cluster its own intermediate limits the damage of a leak.
 - A name constraint stops a leaked CA key from signing certificates for other sites.
 - A secret with a private key is created by hand until we encrypt secrets in Git.
+
+
+## 2026-12-21 - Session 12: Admin and read-only cluster access
+
+### What I did
+
+- Bound the group budget-viewers to the built-in ClusterRole view in both clusters
+- Created a client certificate for arda-viewer with openssl and the Kubernetes CSR API
+- Added viewer contexts for dev and prod next to the admin contexts
+- Stopped k3d from switching the current context and made the viewer context the default
+- Checked that the viewer can list pods but cannot delete pods or read secrets
+
+### What I learned
+
+- Kubernetes has no user objects. The API server reads the user from the certificate: CN is the name, O is the group.
+- RBAC answers who can do which verb on which resource. A binding connects a role to a user or a group.
+- The built-in view role reads most objects but not secrets, because secrets can hold keys.
+- A client certificate cannot be revoked, so it should be short-lived. Deleting the binding cuts access at once.
+- A server-side dry run still checks permissions, so it is a safe way to test a delete.

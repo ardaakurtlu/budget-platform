@@ -49,7 +49,8 @@ Update this section at the end of every session.
     Session 8 (Terraform remote state #10), Session 9 (Terraform plan, apply
   and drift checks in CI #11), Session 10 (ADR-003 separate dev and prod
     clusters #12), Session 11 (trusted HTTPS with cert-manager and a local
-  CA #13).
-- Next: Session 12: separate admin and read-only cluster access #14.
+  CA #13), Session 12 (separate admin and read-only cluster access #14).
+- Next: Session 13: close the open app gaps below, then create the Phase 3
+  milestone and issues from the roadmap.
 - Open app gaps: personal-budget-tracker issues #7-#11. Fix #7 (`.env` not
   ignored) first, and the rest before Phase 3.

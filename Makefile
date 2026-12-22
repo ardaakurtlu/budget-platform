@@ -4,8 +4,9 @@ PROD_CONFIG := infra/k3d/prod.yaml
 PROD_CONTEXT := k3d-budget-prod
 CERT_MANAGER_VERSION := v1.21.4
 CERT_MANAGER_VALUES := clusters/common/cert-manager/values.yaml
+RBAC_DIR := clusters/common/rbac
 
-.PHONY: cluster-dev cluster-dev-delete cluster-prod cluster-prod-delete cert-manager-dev cert-manager-prod
+.PHONY: cluster-dev cluster-dev-delete cluster-prod cluster-prod-delete cert-manager-dev cert-manager-prod rbac-dev rbac-prod
 
 cluster-dev:
 	k3d cluster create --config $(DEV_CONFIG)
@@ -34,3 +35,9 @@ cert-manager-prod:
 		--namespace cert-manager --create-namespace \
 		--values $(CERT_MANAGER_VALUES) \
 		--kube-context $(PROD_CONTEXT) --wait
+
+rbac-dev:
+	kubectl --context $(DEV_CONTEXT) apply -f $(RBAC_DIR)
+
+rbac-prod:
+	kubectl --context $(PROD_CONTEXT) apply -f $(RBAC_DIR)

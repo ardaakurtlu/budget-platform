@@ -36,4 +36,4 @@ options:
     timeout: 180s
   kubeconfig:
     updateDefaultKubeconfig: true
-    switchCurrentContext: true
+    switchCurrentContext: false

@@ -12,6 +12,11 @@ notifications:
 applicationSet:
   replicas: 0
 
+# Let Kustomize run the KSOPS plugin, which decrypts SOPS files.
+configs:
+  cm:
+    kustomize.buildOptions: --enable-alpha-plugins --enable-exec
+
 controller:
   resources:
     requests:
@@ -21,6 +26,31 @@ controller:
       memory: 768Mi
 
 repoServer:
+  # The secret "sops-age" holds the private key of this cluster.
+  # Create it by hand before the install.
+  env:
+    - name: SOPS_AGE_KEY_FILE
+      value: /sops-age/keys.txt
+  volumes:
+    - name: ksops
+      emptyDir: {}
+    - name: sops-age
+      secret:
+        secretName: sops-age
+  initContainers:
+    - name: install-ksops
+      image: docker.io/viaductoss/ksops:v4.5.1
+      command: ["/usr/local/bin/ksops", "install", "/ksops"]
+      volumeMounts:
+        - name: ksops
+          mountPath: /ksops
+  volumeMounts:
+    - name: ksops
+      mountPath: /usr/local/bin/ksops
+      subPath: ksops
+    - name: sops-age
+      mountPath: /sops-age
+      readOnly: true
   resources:
     requests:
       cpu: 50m

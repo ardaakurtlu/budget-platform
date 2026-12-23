@@ -216,3 +216,22 @@
 - A process without root cannot always use ports below 1024, so nginx listens on 8080.
 - A new base image can bring old packages. The Trivy gate stopped the pull request until I upgraded them.
 - A value built into a frontend image needs a rebuild for every environment. A config file served at runtime does not.
+
+## 2026-12-23 - Session 14: Argo CD and app-of-apps
+
+### What I did
+
+- Installed Argo CD v3.6.7 on dev and prod with Helm, a values file and Makefile targets
+- Created a root Application in each cluster that creates the other Applications
+- Moved the hello test page under Argo CD
+- Scaled the test page to 3 replicas by hand and watched Argo CD return it to 1
+- Merged a change to the dev test page and saw it in dev 101 seconds later without kubectl
+
+### What I learned
+
+- In GitOps the cluster pulls its state from Git. Nobody pushes changes with kubectl.
+- Synced means the cluster is equal to Git. Healthy means the application works.
+- Self-heal reverts manual changes. Prune deletes objects that were removed from Git.
+- Argo CD checks Git every 2 to 3 minutes, so a merged change does not appear at once.
+- Dev and prod watch different folders, so a change in dev does not reach prod by itself.
+- In a Makefile, the target name starts at the beginning of the line and its commands start with a tab.

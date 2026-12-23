@@ -52,6 +52,6 @@ Update this section at the end of every session.
   CA #13), Session 12 (separate admin and read-only cluster access #14),
   Session 13 (app gaps closed in personal-budget-tracker #7-#11, Phase 3
   milestone and issues #37-#43), Session 14 (Argo CD with app-of-apps on dev
-  and prod #37).
-- Next: Session 15: encrypt secrets in Git with SOPS and age (#38).
+  and prod #37), Session 15 (encrypted secrets with SOPS and age #38).
+- Next: Session 16: run PostgreSQL with CloudNativePG (#39).
 - Open app gaps: none.

@@ -45,12 +45,13 @@ Update this section at the end of every session.
   Session 3 (toolchain and pre-commit #3, required CI check #4),
   Session 4 (ADR-001 local k3d and AWS Free plan #5, ADR-002
   CloudNativePG #6), Session 5 (app readiness audit #7), Session 6 (AWS
-   account security and budget alerts #8), Session 7 (dev k3d cluster #9),
-    Session 8 (Terraform remote state #10), Session 9 (Terraform plan, apply
+  account security and budget alerts #8), Session 7 (dev k3d cluster #9),
+  Session 8 (Terraform remote state #10), Session 9 (Terraform plan, apply
   and drift checks in CI #11), Session 10 (ADR-003 separate dev and prod
-    clusters #12), Session 11 (trusted HTTPS with cert-manager and a local
-    CA #13), Session 12 (separate admin and read-only cluster access #14),
+  clusters #12), Session 11 (trusted HTTPS with cert-manager and a local
+  CA #13), Session 12 (separate admin and read-only cluster access #14),
   Session 13 (app gaps closed in personal-budget-tracker #7-#11, Phase 3
-  milestone and issues #37-#43).
-- Next: Session 14: install Argo CD with the app-of-apps pattern (#37).
+  milestone and issues #37-#43), Session 14 (Argo CD with app-of-apps on dev
+  and prod #37).
+- Next: Session 15: encrypt secrets in Git with SOPS and age (#38).
 - Open app gaps: none.

@@ -1,0 +1,45 @@
+# Helm values for Argo CD. Used by dev and prod.
+# Install it with "make argocd-dev" or "make argocd-prod".
+
+# Let the read-only group "budget-viewers" see Argo CD applications.
+createAggregateRoles: true
+
+# Not used yet. Turning these off saves memory.
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 0
+
+controller:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 768Mi
+
+repoServer:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+
+server:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+
+redis:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      memory: 128Mi

@@ -64,8 +64,9 @@ Set up a new cluster in this order (replace `dev` with `prod` for prod):
 1. `make cluster-dev`
 2. `make cert-manager-dev`, then load the CA: [local-ca.md](docs/runbooks/local-ca.md)
 3. Set up read-only access: [cluster-access.md](docs/runbooks/cluster-access.md)
-4. `make argocd-dev`
-5. `make gitops-dev`
+4. Load the age key of the cluster: [sops-age.md](docs/runbooks/sops-age.md)
+5. `make argocd-dev`
+6. `make gitops-dev`
 
 To change an application, merge a pull request. Argo CD applies it in a few
 minutes and reverts manual changes. To add an application, add a file to

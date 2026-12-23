@@ -235,3 +235,24 @@
 - Argo CD checks Git every 2 to 3 minutes, so a merged change does not appear at once.
 - Dev and prod watch different folders, so a change in dev does not reach prod by itself.
 - In a Makefile, the target name starts at the beginning of the line and its commands start with a tab.
+
+## 2026-12-23 - Session 15: Encrypted secrets in Git
+
+### What I did
+
+- Created separate age keys for dev and prod, outside Git
+- Encrypted a demo secret for each cluster with SOPS
+- Added the KSOPS plugin to Argo CD and gave each cluster its own key
+- Checked that Argo CD decrypts the secret in dev and prod
+- Checked that the dev key cannot decrypt the prod secret
+- Replaced the first key pair because the private keys were pasted into a config file and shown in a chat
+- Wrote a runbook for key backup and rotation
+
+### What I learned
+
+- Base64 is not encryption. Anyone can decode a Kubernetes secret.
+- A public key encrypts and can be shared. Only the private key decrypts.
+- SOPS encrypts only the values, so a pull request still shows which secret changed.
+- The first key must be loaded into the cluster by hand, because the key that opens Git cannot be in Git.
+- A leaked key must be replaced. If it was used, the encrypted passwords must change too, because the Git history stays public.
+- When a new object is missing, check the Argo CD application first. Argo CD reads Git only every 2 to 3 minutes.

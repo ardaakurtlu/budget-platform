@@ -8,7 +8,7 @@ RBAC_DIR := clusters/common/rbac
 ARGOCD_VERSION := 10.20.13
 ARGOCD_VALUES := clusters/common/argocd/values.yaml
 
-.PHONY: cluster-dev cluster-dev-delete cluster-prod cluster-prod-delete cert-manager-dev cert-manager-prod rbac-dev rbac-prod argocd-dev argocd-prod gitops-dev gitops-prod
+.PHONY: cluster-dev cluster-dev-delete cluster-prod cluster-prod-delete cert-manager-dev cert-manager-prod rbac-dev rbac-prod argocd-dev argocd-prod gitops-dev gitops-prod promote
 
 cluster-dev:
 	k3d cluster create --config $(DEV_CONFIG)
@@ -63,3 +63,7 @@ gitops-dev:
 
 gitops-prod:
 	kubectl --context $(PROD_CONTEXT) apply -f clusters/prod/root.yaml
+
+
+promote:
+	python scripts/promote.py

@@ -314,3 +314,21 @@
 - An older CI run can finish after a newer one, so the job checks that its commit is still the newest.
 - An action that reads a secret should be pinned to a full commit SHA, because a tag can be moved.
 - Angle brackets in a command are placeholders. I saved the client ID with them and had to fix it.
+
+## 2026-12-24 - Session 19: Promotion from dev to prod
+
+### What I did
+
+- Added `make promote`, which checks dev and opens a pull request that copies the dev image tag to prod
+- Added a CI step that rejects a prod version that was never in dev
+- Wrote a runbook for promotion and rollback
+- Promoted the first version. Prod started the update 2 minutes and 25 seconds after the merge
+
+### What I learned
+
+- Promotion copies a tag in Git. The image is not built again, so prod gets the same image that I tested in dev.
+- Merging the pull request is the approval. Git shows who approved which version and when.
+- GitHub Actions cannot reach my local clusters, so the check of dev runs on my computer.
+- Synced and Healthy do not prove that the app works. I still test it in the browser.
+- When a hook fixes a file, I must run git add again before the commit.
+- Test steps must match the real app. The first version of the runbook asked me to delete a transaction, but the app cannot do that.

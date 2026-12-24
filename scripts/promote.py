@@ -86,7 +86,7 @@ This version works in dev and is ready for prod.
 ## How it was tested
 
 - Argo CD showed dev as Synced and Healthy with this version
-- [ ] I added and deleted a transaction in dev
+- [ ] I added a transaction in dev and it was still there after a reload
 
 ## Risks and rollback
 

@@ -1,0 +1,29 @@
+# The budget app on prod, from the Helm chart apps/budget-tracker.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: budget-tracker
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ardaakurtlu/budget-platform.git
+    targetRevision: main
+    path: apps/budget-tracker
+    helm:
+      valueFiles:
+        - values-prod.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: budget
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    # On a new cluster the namespace and the database come first.
+    retry:
+      limit: 10
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m

@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Values of the budget-tracker chart",
+  "type": "object",
+  "definitions": {
+    "component": {
+      "type": "object",
+      "required": ["image", "tag"],
+      "properties": {
+        "tag": {
+          "description": "Full commit SHA of the app repository. Never latest.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    }
+  },
+  "properties": {
+    "api": { "$ref": "#/definitions/component" },
+    "frontend": { "$ref": "#/definitions/component" }
+  }
+}

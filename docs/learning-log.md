@@ -275,3 +275,23 @@
 - Applications start at the same time, so the database waits for the operator with retries.
 - Prune=false and Delete=false stop Argo CD from deleting the database when its file is removed from Git.
 - A persistent disk is not a backup. Deleting the k3d cluster still deletes the data.
+
+## 2026-12-24 - Session 17: The app as a Helm chart
+
+### What I did
+
+- Wrote one Helm chart for the API, the frontend and the Ingress
+- Added a values file for dev and one for prod
+- Added checks that render the chart for both environments before every commit
+- Deployed the app to dev and prod with Argo CD
+- Added transactions in the browser on both, without a certificate warning
+- Removed the hello test page from both clusters
+
+### What I learned
+
+- A chart is a template. The values files hold only what is different between dev and prod.
+- The image tag is a commit SHA, not latest, so Git shows exactly which version runs.
+- With a read-only file system, nginx needs small temporary volumes for the files it writes.
+- The API is under /api on the same host, so one certificate is enough. Paths that are not listed, such as /api/metrics, are not open.
+- Argo CD removes an application from its list, but without a finalizer the objects stay. I deleted the hello namespace by hand.
+- A stopped cluster does not see new commits. After a start, Argo CD needs a few minutes to catch up.

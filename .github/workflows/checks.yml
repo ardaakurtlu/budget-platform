@@ -42,3 +42,12 @@ jobs:
 
       - name: Scan the Git history for secrets
         run: gitleaks git --redact --no-banner
+
+      - name: Check that the prod version was in dev first
+        run: |
+          for tag in $(sed -n 's/^  tag: //p' apps/budget-tracker/values-prod.yaml | sort -u); do
+            if [ -z "$(git log -1 --format=%h -S "$tag" origin/main -- apps/budget-tracker/values-dev.yaml)" ]; then
+              echo "::error::$tag never ran in dev. Promote with: make promote"
+              exit 1
+            fi
+          done

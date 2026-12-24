@@ -12,6 +12,7 @@ Infrastructure, delivery and operations for [personal-budget-tracker](https://gi
 | `docs/adr/` | Architecture decision records |
 | `docs/runbooks/` | Guides for handling alerts and failures |
 | `docs/postmortems/` | Incident reports |
+| `scripts/` | Helper scripts used by the Makefile |
 
 ## Setup
 
@@ -135,6 +136,14 @@ repository. Its key is a secret in the `platform-update` environment of
 personal-budget-tracker, and only the `main` branch can read it. To replace the
 key, create a new one in the app settings, update the secret
 `PLATFORM_APP_PRIVATE_KEY`, then delete the old key.
+
+## Promotion to prod
+
+`make promote` checks that dev is healthy, then opens a pull request that
+copies the dev image tag to prod. Merging it is the approval. The `checks` job
+rejects a prod version that was never in dev.
+
+See [promotion.md](docs/runbooks/promotion.md) for the steps and the rollback.
 
 ## Workflow
 

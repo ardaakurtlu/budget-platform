@@ -1,0 +1,36 @@
+# PostgreSQL cluster "budget-db", managed by CloudNativePG.
+# The app connects to the service budget-db-rw on port 5432.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: budget
+  annotations:
+    # Deleting the namespace would delete the data, so Argo CD must not do it.
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: budget-db
+  namespace: budget
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  # One instance saves memory. There is no standby, so a restart is a short outage.
+  instances: 1
+  # The same major version as in the app repository.
+  imageName: ghcr.io/cloudnative-pg/postgresql:16.16-202612210809-minimal-trixie
+  bootstrap:
+    initdb:
+      database: budget
+      owner: budget
+      secret:
+        name: budget-db-credentials
+  storage:
+    size: 1Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi

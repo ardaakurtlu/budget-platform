@@ -51,7 +51,7 @@ make cluster-prod-delete
 | kubectl context | `k3d-budget-dev` | `k3d-budget-prod` |
 
 Creating `prod` does not switch your kubectl context. Use `--context k3d-budget-prod` for prod.
-Deleting a cluster also deletes the images in its registry.
+Deleting a cluster also deletes its database and the images in its registry.
 To free memory without deleting, run `k3d cluster stop budget-prod`.
 
 ## GitOps
@@ -79,6 +79,25 @@ kubectl --context k3d-budget-dev -n argocd port-forward svc/argocd-server 8090:4
 ```
 
 The first password is in the secret `argocd/argocd-initial-admin-secret`.
+
+## Database
+
+CloudNativePG runs one PostgreSQL 16 instance in each cluster. The files are in
+`clusters/<env>/database`.
+
+| Item | Value |
+| --- | --- |
+| Namespace | `budget` |
+| Address inside the cluster | `budget-db-rw:5432` |
+| Database and user | `budget` |
+| Credentials | secret `budget-db-credentials`, encrypted with SOPS |
+
+```powershell
+kubectl --context budget-dev-viewer -n budget get cluster,pods,pvc
+```
+
+There is no backup yet, so use only test data. Argo CD never deletes the
+database, even when its file is removed from Git.
 
 ## Workflow
 

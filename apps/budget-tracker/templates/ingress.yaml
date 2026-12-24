@@ -1,0 +1,61 @@
+# The frontend. cert-manager creates the certificate from the annotation.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: budget-frontend
+  annotations:
+    cert-manager.io/cluster-issuer: budget-ca
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - {{ required "host is required" .Values.host }}
+      secretName: budget-tls
+  rules:
+    - host: {{ .Values.host }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: budget-frontend
+                port:
+                  name: http
+---
+# The API. Only the public paths are open, so /api/metrics is not.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: budget-api
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: {{ .Release.Namespace }}-strip-api@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - {{ .Values.host }}
+      secretName: budget-tls
+  rules:
+    - host: {{ .Values.host }}
+      http:
+        paths:
+          {{- range .Values.api.publicPaths }}
+          - path: /api{{ . }}
+            pathType: Prefix
+            backend:
+              service:
+                name: budget-api
+                port:
+                  name: http
+          {{- end }}
+---
+# The API does not know the /api prefix, so Traefik removes it.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-api
+spec:
+  stripPrefix:
+    prefixes:
+      - /api

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: budget-tracker
+description: API, frontend and Ingress of personal-budget-tracker
+type: application
+version: 0.1.0

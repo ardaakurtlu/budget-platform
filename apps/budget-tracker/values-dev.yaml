@@ -1,0 +1,9 @@
+# Settings of the dev environment.
+host: dev.budget.localhost
+origin: https://dev.budget.localhost:8443
+
+api:
+  tag: 839c58909b03a5d00829b44cbabcff5a08710083
+
+frontend:
+  tag: 839c58909b03a5d00829b44cbabcff5a08710083

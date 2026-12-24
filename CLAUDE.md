@@ -58,3 +58,4 @@ Update this section at the end of every session.
   (automatic dev image update pull requests from the app CI #41), Session 19
   (promotion from dev to prod by pull request #42).
 - Next: Session 20: rehearse a prod rollback through Git (#43).
+- Open app gaps: none.

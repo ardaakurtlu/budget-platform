@@ -256,3 +256,22 @@
 - The first key must be loaded into the cluster by hand, because the key that opens Git cannot be in Git.
 - A leaked key must be replaced. If it was used, the encrypted passwords must change too, because the Git history stays public.
 - When a new object is missing, check the Argo CD application first. Argo CD reads Git only every 2 to 3 minutes.
+
+## 2026-12-24 - Session 16: PostgreSQL with CloudNativePG
+
+### What I did
+
+- Installed the CloudNativePG operator 1.31.0 on dev and prod through Argo CD
+- Created a PostgreSQL 16 cluster with one instance in each environment
+- Generated a random database password for each environment and encrypted it with SOPS
+- Deleted the database pod on dev and prod and checked that the data was still there
+- Fixed a missing database on dev: the Application file was in the wrong folder
+
+### What I learned
+
+- An operator adds new object types to Kubernetes. I describe the database in YAML, and the operator creates the pod, the disk and the services.
+- The data lives in a PersistentVolumeClaim, not in the pod. A new pod uses the same disk.
+- The root application reads only the apps folder. Synced does not mean that everything I wrote is deployed, only that the watched folder is applied.
+- Applications start at the same time, so the database waits for the operator with retries.
+- Prune=false and Delete=false stop Argo CD from deleting the database when its file is removed from Git.
+- A persistent disk is not a backup. Deleting the k3d cluster still deletes the data.

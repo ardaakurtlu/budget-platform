@@ -1,0 +1,39 @@
+# Settings shared by dev and prod.
+# values-dev.yaml and values-prod.yaml add the settings of one environment.
+
+# Host name of the environment, and the full address the browser uses.
+host: ""
+origin: ""
+
+# Secret made for CloudNativePG, with the keys "username" and "password".
+database:
+  host: budget-db-rw
+  name: budget
+  secretName: budget-db-credentials
+
+api:
+  image: ghcr.io/ardaakurtlu/butce-takip-api
+  # Full commit SHA of the app repository. Never "latest".
+  tag: ""
+  replicas: 1
+  # Only these API paths are reachable from outside, under /api.
+  publicPaths:
+    - /transactions
+    - /summary
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+frontend:
+  image: ghcr.io/ardaakurtlu/butce-takip-frontend
+  tag: ""
+  replicas: 1
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
+    limits:
+      memory: 128Mi

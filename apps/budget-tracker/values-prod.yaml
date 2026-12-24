@@ -1,0 +1,9 @@
+# Settings of the prod environment.
+host: prod.budget.localhost
+origin: https://prod.budget.localhost:9443
+
+api:
+  tag: 839c58909b03a5d00829b44cbabcff5a08710083
+
+frontend:
+  tag: 839c58909b03a5d00829b44cbabcff5a08710083

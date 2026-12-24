@@ -18,6 +18,8 @@ repos:
     rev: v1.38.0
     hooks:
       - id: yamllint
+        # Helm templates are not valid YAML until Helm renders them.
+        exclude: ^apps/[^/]+/templates/
 
   - repo: local
     hooks:
@@ -26,3 +28,15 @@ repos:
         entry: mise exec -- terraform fmt
         language: system
         files: \.(tf|tfvars)$
+      - id: helm-template-dev
+        name: helm template (dev)
+        entry: mise exec -- helm template apps/budget-tracker --values apps/budget-tracker/values-dev.yaml
+        language: system
+        files: ^apps/budget-tracker/
+        pass_filenames: false
+      - id: helm-template-prod
+        name: helm template (prod)
+        entry: mise exec -- helm template apps/budget-tracker --values apps/budget-tracker/values-prod.yaml
+        language: system
+        files: ^apps/budget-tracker/
+        pass_filenames: false

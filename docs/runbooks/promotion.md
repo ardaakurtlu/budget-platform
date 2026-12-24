@@ -12,7 +12,7 @@ promotion by merging a pull request.
 ## Promote
 
 1. Open `https://dev.budget.localhost:8443`. Add a transaction, reload the
-   page, then delete it.
+   page and check that it is still there.
 2. Open the promotion pull request:
    ```powershell
    make promote

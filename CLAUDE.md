@@ -55,6 +55,6 @@ Update this section at the end of every session.
    and prod #37), Session 15 (encrypted secrets with SOPS and age #38),
     Session 16 (PostgreSQL with CloudNativePG on dev and prod #39),
   Session 17 (the app as a Helm chart on dev and prod #40), Session 18
-  (automatic dev image update pull requests from the app CI #41).
-- Next: Session 19: promote releases from dev to prod by pull request (#42).
-- Open app gaps: none.
+  (automatic dev image update pull requests from the app CI #41), Session 19
+  (promotion from dev to prod by pull request #42).
+- Next: Session 20: rehearse a prod rollback through Git (#43).

@@ -69,8 +69,8 @@ in Chrome. There must be no warning. The certificate viewer must show
 Root CA, then the cluster's intermediate CA, then the site name.
 
 ```powershell
-kubectl --context k3d-budget-dev -n hello get certificate
-kubectl --context k3d-budget-dev -n hello describe certificate whoami-tls
+kubectl --context k3d-budget-dev -n budget get certificate
+kubectl --context k3d-budget-dev -n budget describe certificate budget-tls
 ```
 
 ## If a CA key leaks

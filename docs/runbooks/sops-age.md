@@ -50,7 +50,7 @@ kubectl --context k3d-budget-dev -n argocd create secret generic sops-age --from
 1. Create a file that ends with `.enc.yaml` under `clusters/dev`.
 2. Encrypt it before `git add`:
    ```powershell
-   sops encrypt --in-place clusters/dev/hello/demo-secret.enc.yaml
+      sops encrypt --in-place clusters/dev/<folder>/<name>.enc.yaml
    ```
 3. Add the file to `secret-generator.yaml` in the same folder.
 4. Check that the values start with `ENC[`, then open a pull request.
@@ -58,7 +58,7 @@ kubectl --context k3d-budget-dev -n argocd create secret generic sops-age --from
 To change an encrypted secret, do not edit the file by hand. Use:
 
 ```powershell
-sops edit clusters/dev/hello/demo-secret.enc.yaml
+sops edit clusters/dev/database/db-credentials.enc.yaml
 ```
 
 ## Rotate a key

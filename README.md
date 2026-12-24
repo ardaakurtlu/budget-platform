@@ -8,7 +8,7 @@ Infrastructure, delivery and operations for [personal-budget-tracker](https://gi
 | --- | --- |
 | `infra/` | Terraform modules and environments |
 | `clusters/` | GitOps configuration per cluster |
-| `apps/` | Helm values for each application |
+| `apps/` | Helm chart and values for each application |
 | `docs/adr/` | Architecture decision records |
 | `docs/runbooks/` | Guides for handling alerts and failures |
 | `docs/postmortems/` | Incident reports |
@@ -98,6 +98,26 @@ kubectl --context budget-dev-viewer -n budget get cluster,pods,pvc
 
 There is no backup yet, so use only test data. Argo CD never deletes the
 database, even when its file is removed from Git.
+
+## Application
+
+The Helm chart `apps/budget-tracker` runs the API, the frontend and the Ingress.
+Dev and prod use the same chart. Only the values files are different.
+
+| Item | dev | prod |
+| --- | --- | --- |
+| Address | `https://dev.budget.localhost:8443` | `https://prod.budget.localhost:9443` |
+| Settings | `values-dev.yaml` | `values-prod.yaml` |
+
+- The browser calls the API under `/api`. Only `/api/transactions` and
+  `/api/summary` are open. `/metrics` is reachable only inside the cluster.
+- The image tag is a full commit SHA of the application repository.
+
+See what a change does before you commit it:
+
+```powershell
+helm template apps/budget-tracker --values apps/budget-tracker/values-dev.yaml
+```
 
 ## Workflow
 

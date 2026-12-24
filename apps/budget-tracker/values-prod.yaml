@@ -3,7 +3,7 @@ host: prod.budget.localhost
 origin: https://prod.budget.localhost:9443
 
 api:
-  tag: 5f5c224a5c1ec04c7a6e65107a6f26e63640821c
+  tag: 08914c5872ca4d96b0153827cfb60a59100de422
 
 frontend:
-  tag: 5f5c224a5c1ec04c7a6e65107a6f26e63640821c
+  tag: 08914c5872ca4d96b0153827cfb60a59100de422

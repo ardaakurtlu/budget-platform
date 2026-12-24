@@ -118,6 +118,23 @@ See what a change does before you commit it:
 ```powershell
 helm template apps/budget-tracker --values apps/budget-tracker/values-dev.yaml
 ```
+## Image updates
+
+A merge in personal-budget-tracker changes dev in these steps:
+
+1. The application CI tests, scans and publishes the images.
+2. Its `update-dev` job opens a pull request here from the branch
+   `deploy/dev-image`. A newer version updates the same pull request.
+3. After the merge, Argo CD deploys the new version to dev.
+
+The chart accepts only full commit SHAs as image tags, so `latest` fails the
+`checks` job.
+
+The job uses the GitHub App `ardaakurtlu-budget-deploy`, installed only on this
+repository. Its key is a secret in the `platform-update` environment of
+personal-budget-tracker, and only the `main` branch can read it. To replace the
+key, create a new one in the app settings, update the secret
+`PLATFORM_APP_PRIVATE_KEY`, then delete the old key.
 
 ## Workflow
 

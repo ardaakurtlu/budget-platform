@@ -53,6 +53,8 @@ Update this section at the end of every session.
   Session 13 (app gaps closed in personal-budget-tracker #7-#11, Phase 3
   milestone and issues #37-#43), Session 14 (Argo CD with app-of-apps on dev
    and prod #37), Session 15 (encrypted secrets with SOPS and age #38),
-  Session 16 (PostgreSQL with CloudNativePG on dev and prod #39).
-- Next: Session 17: package the app as a Helm chart (#40).
+    Session 16 (PostgreSQL with CloudNativePG on dev and prod #39),
+  Session 17 (the app as a Helm chart on dev and prod #40), Session 18
+  (automatic dev image update pull requests from the app CI #41).
+- Next: Session 19: promote releases from dev to prod by pull request (#42).
 - Open app gaps: none.

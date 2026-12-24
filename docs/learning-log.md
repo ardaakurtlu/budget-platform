@@ -295,3 +295,22 @@
 - The API is under /api on the same host, so one certificate is enough. Paths that are not listed, such as /api/metrics, are not open.
 - Argo CD removes an application from its list, but without a finalizer the objects stay. I deleted the hello namespace by hand.
 - A stopped cluster does not see new commits. After a start, Argo CD needs a few minutes to catch up.
+
+## 2026-12-24 - Session 18: Automatic dev image updates
+
+### What I did
+
+- Added a schema to the chart that accepts only full commit SHAs as image tags
+- Created a GitHub App that can write only to this repository
+- Saved its key in an environment that only the main branch of the app repository can read
+- Added a CI job that opens a pull request here with the new dev image tag
+- Merged the first automatic pull request and saw the new version in dev 4 minutes and 4 seconds later
+
+### What I learned
+
+- The default token of a workflow can write only to its own repository. Another repository needs another credential.
+- A GitHub App gives CI a token that lasts at most one hour. A personal token would act as me and last much longer.
+- CI does not need access to the cluster. It changes Git, and Argo CD does the rest.
+- An older CI run can finish after a newer one, so the job checks that its commit is still the newest.
+- An action that reads a secret should be pinned to a full commit SHA, because a tag can be moved.
+- Angle brackets in a command are placeholders. I saved the client ID with them and had to fix it.

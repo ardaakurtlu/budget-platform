@@ -5,6 +5,10 @@
 host: ""
 origin: ""
 
+# A pod that must stop waits this long first and still answers requests.
+# Traefik needs about 2 seconds to notice. Keep it well below 30 seconds.
+shutdownDelaySeconds: 10
+
 # Secret made for CloudNativePG, with the keys "username" and "password".
 database:
   host: budget-db-rw

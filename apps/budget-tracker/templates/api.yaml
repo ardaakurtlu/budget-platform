@@ -58,6 +58,11 @@ spec:
               port: http
             periodSeconds: 10
             timeoutSeconds: 3
+          # Keep serving until Traefik stops sending requests to this pod.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ .Values.shutdownDelaySeconds }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

@@ -38,6 +38,11 @@ spec:
             httpGet:
               path: /
               port: http
+          # Keep serving until Traefik stops sending requests to this pod.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: {{ .Values.shutdownDelaySeconds }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

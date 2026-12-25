@@ -332,3 +332,21 @@
 - Synced and Healthy do not prove that the app works. I still test it in the browser.
 - When a hook fixes a file, I must run git add again before the commit.
 - Test steps must match the real app. The first version of the runbook asked me to delete a transaction, but the app cannot do that.
+
+## 2026-12-25 - Session 20: Prod rollback rehearsal
+
+### What I did
+
+- Fixed the browser tab title in the app and released it to dev and prod
+- Returned prod to the previous version by reverting the promotion pull request
+- Measured the rollback: 4 minutes and 35 seconds from opening the pull request to the old version being ready
+- Checked that a transaction added before the rollback was still there
+- Wrote a rollback runbook with the measured time
+
+### What I learned
+
+- A rollback is a normal pull request, so Git shows who did it, when and why.
+- Most of the time is waiting for Argo CD to see the change. The pods changed in 12 seconds.
+- The old images were still on the cluster, so nothing had to be downloaded.
+- A rollback changes the version, not the data.
+- After a rollback, dev still runs the bad version. It must be fixed before the next promotion.

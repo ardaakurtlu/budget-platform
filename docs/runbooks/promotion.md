@@ -41,9 +41,4 @@ promotion by merging a pull request.
 
 ## Roll back
 
-1. Open the merged promotion pull request on GitHub and select **Revert**.
-2. Merge the new pull request. Argo CD goes back to the old version.
-3. Check prod again.
-
-Do not use `kubectl` to roll back. Argo CD reverts manual changes.
-A rollback changes only the images. It does not undo database changes.
+See [rollback.md](rollback.md).

@@ -143,7 +143,8 @@ key, create a new one in the app settings, update the secret
 copies the dev image tag to prod. Merging it is the approval. The `checks` job
 rejects a prod version that was never in dev.
 
-See [promotion.md](docs/runbooks/promotion.md) for the steps and the rollback.
+See [promotion.md](docs/runbooks/promotion.md) for the steps and
+[rollback.md](docs/runbooks/rollback.md) for the way back.
 
 ## Workflow
 

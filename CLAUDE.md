@@ -56,6 +56,7 @@ Update this section at the end of every session.
     Session 16 (PostgreSQL with CloudNativePG on dev and prod #39),
   Session 17 (the app as a Helm chart on dev and prod #40), Session 18
   (automatic dev image update pull requests from the app CI #41), Session 19
-  (promotion from dev to prod by pull request #42).
-- Next: Session 20: rehearse a prod rollback through Git (#43).
+    (promotion from dev to prod by pull request #42), Session 20 (prod rollback
+  rehearsal through Git #43).
+- Next: architecture diagram in the README, then close Phase 3.
 - Open app gaps: none.

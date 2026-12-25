@@ -365,3 +365,22 @@
 - An older image can fail when the database has a newer migration. This would block a rollback, so the migration Job must handle it.
 - Dev and prod read the same chart, so a risky chart change needs a setting for each environment.
 - A column rename needs several releases, and each one must reach prod before the next.
+
+## 2026-12-25 - Session 22: Migration decision and deploys without failed requests
+
+### What I did
+
+- Wrote ADR-004: database migrations will run in an Argo CD PreSync Job
+- Added a script that sends requests during a deploy and counts the failures
+- Measured three deploys in dev. Each one lost 20 of 1200 requests
+- Made the old pods wait 10 seconds before they stop
+- Measured again: 0 failures in three dev deploys, and 0 of 8400 requests in a prod promotion
+
+### What I learned
+
+- Kubernetes stops a pod and tells Traefik about it at the same time. Traefik needs about 2 seconds to notice.
+- An old pod must keep answering until no new requests reach it.
+- I should measure before and after a fix. A result of 0 only counts if the deploy really happened.
+- The first deploy after the fix still stops old pods without the delay, so I did not count it.
+- One line in the wrong place moved the security settings of the frontend to another field. The CI check was green, because Helm does not check if the fields are valid.
+- An older image can fail when the database has a newer migration, so the migration Job must handle it.

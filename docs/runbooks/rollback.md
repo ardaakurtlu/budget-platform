@@ -35,8 +35,9 @@ The rollback is a Git revert. Argo CD does the rest.
 3. Open `https://prod.budget.localhost:9443`, reload with Ctrl+F5 and check
    that the transactions are still there.
 
-A few requests can fail while the pods change, because each part runs only one
-pod.
+The pod change should not lose requests. An old pod waits 10 seconds before it
+stops (`shutdownDelaySeconds` in the chart). To measure it, start
+`python scripts/check_deploy.py prod --seconds 420` before the merge.
 
 ## After the rollback
 

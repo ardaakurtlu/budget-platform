@@ -2,6 +2,78 @@
 
 Infrastructure, delivery and operations for [personal-budget-tracker](https://github.com/ardaakurtlu/personal-budget-tracker).
 
+## Architecture
+
+A change goes from a merge in the application repository to dev, and then to
+prod. Both steps are pull requests in this repository.
+
+```mermaid
+flowchart TB
+    subgraph app["personal-budget-tracker repository"]
+        ci["CI<br/>test, scan, build"]
+    end
+
+    ghcr[("GHCR<br/>container images")]
+
+    subgraph platform["budget-platform repository"]
+        devValues["Dev version<br/>values-dev.yaml"]
+        prodValues["Prod version<br/>values-prod.yaml"]
+        actions["GitHub Actions<br/>Terraform plan, apply, drift"]
+    end
+
+    subgraph local["Local computer"]
+        dev["dev k3d cluster<br/>Argo CD"]
+        prod["prod k3d cluster<br/>Argo CD"]
+    end
+
+    subgraph aws["AWS Free plan"]
+        iam["IAM roles<br/>short-lived access"]
+        state[("S3<br/>Terraform state")]
+    end
+
+    ci -->|"push images"| ghcr
+    ci -->|"automatic pull request"| devValues
+    devValues -->|"make promote<br/>pull request"| prodValues
+    devValues -->|"Argo CD syncs"| dev
+    prodValues -->|"Argo CD syncs"| prod
+    ghcr -.-> dev
+    ghcr -.->|"pull images"| prod
+    actions -->|"OIDC, no stored keys"| iam
+    iam --> state
+```
+
+Dev and prod are separate clusters with the same parts inside:
+
+```mermaid
+flowchart LR
+    browser(["Browser"])
+    git[("budget-platform<br/>Git repository")]
+
+    subgraph cluster["One k3d cluster (dev or prod)"]
+        traefik["Traefik<br/>Ingress"]
+        cert["cert-manager<br/>local CA"]
+        argocd["Argo CD<br/>decrypts SOPS secrets"]
+
+        subgraph budget["budget namespace"]
+            frontend["Frontend<br/>React, nginx"]
+            api["API<br/>FastAPI"]
+            db[("PostgreSQL 16")]
+        end
+
+        cnpg["CloudNativePG<br/>operator"]
+    end
+
+    browser -->|"HTTPS"| traefik
+    traefik -->|"/"| frontend
+    traefik -->|"/api"| api
+    api --> db
+    cert -.->|"certificate"| traefik
+    cnpg -.->|"manages"| db
+    git -->|"pull changes"| argocd
+    argocd -.->|"deploys"| budget
+    argocd -.->|"installs"| cnpg
+```
+
 ## Structure
 
 | Folder | Contents |

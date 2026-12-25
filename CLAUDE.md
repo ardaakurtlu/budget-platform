@@ -58,5 +58,6 @@ Update this section at the end of every session.
   (automatic dev image update pull requests from the app CI #41), Session 19
     (promotion from dev to prod by pull request #42), Session 20 (prod rollback
   rehearsal through Git #43).
-- Next: architecture diagram in the README, then close Phase 3.
+- Phase 3 is complete, with an architecture diagram in the README (#48).
+- Next: Session 21: plan Phase 4 (milestone and issues).
 - Open app gaps: none.

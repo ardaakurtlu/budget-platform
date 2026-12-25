@@ -57,7 +57,8 @@ Update this section at the end of every session.
   Session 17 (the app as a Helm chart on dev and prod #40), Session 18
   (automatic dev image update pull requests from the app CI #41), Session 19
     (promotion from dev to prod by pull request #42), Session 20 (prod rollback
-  rehearsal through Git #43).
+    rehearsal through Git #43), Session 21 (Phase 4 milestone and issues).
 - Phase 3 is complete, with an architecture diagram in the README (#48).
-- Next: Session 21: plan Phase 4 (milestone and issues).
+- Next: Session 22: ADR-004 for database migrations, then deploys without
+  failed requests.
 - Open app gaps: none.

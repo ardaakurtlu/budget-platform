@@ -350,3 +350,18 @@
 - The old images were still on the cluster, so nothing had to be downloaded.
 - A rollback changes the version, not the data.
 - After a rollback, dev still runs the bad version. It must be fixed before the next promotion.
+
+
+## 2026-12-25 - Session 21: Phase 4 plan
+
+### What I did
+
+- Created the Phase 4 milestone and its seven issues
+- Ordered the work: safe deploys first, then Alembic, then the column rename
+
+### What I learned
+
+- create_all creates missing tables, but it does not change existing ones.
+- An older image can fail when the database has a newer migration. This would block a rollback, so the migration Job must handle it.
+- Dev and prod read the same chart, so a risky chart change needs a setting for each environment.
+- A column rename needs several releases, and each one must reach prod before the next.
